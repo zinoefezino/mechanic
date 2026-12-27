@@ -9,30 +9,16 @@ import {
   SHOP_PHONE_TEL,
 } from "@/lib/site";
 
-// Footer over a workshop photo, in the spirit of the Aurelia hotel
-// footer: links and contact up top, then the business name set huge
-// across the full width at the very bottom. The overlay stays heavy
-// enough that every line reads cleanly over the photo, and the
-// bottom padding keeps the floating WhatsApp button clear of the
-// name on phones.
+// Footer links, contact and copyright sit on the plain charcoal
+// background. Only the last strip at the very bottom, under the
+// copyright line, carries the workshop photo behind the business
+// name set huge across the full width, with a readable overlay on
+// that strip only. The strip's bottom padding keeps the floating
+// WhatsApp button clear of the name on phones.
 export default function Footer() {
   return (
-    <footer className="relative isolate overflow-hidden bg-charcoal">
-      <Image
-        src="/about.jpg"
-        alt=""
-        fill
-        loading="lazy"
-        sizes="100vw"
-        className="object-cover object-center"
-      />
-      <div aria-hidden="true" className="absolute inset-0 bg-charcoal/80" />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-b from-charcoal/60 via-charcoal/20 to-charcoal/92"
-      />
-
-      <div className="relative mx-auto max-w-6xl px-4 pb-24 pt-14 sm:px-6 sm:pt-16 lg:px-8 lg:pb-12">
+    <footer className="bg-charcoal">
+      <div className="mx-auto max-w-6xl px-4 pb-10 pt-14 sm:px-6 sm:pt-16 lg:px-8">
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
           <div className="min-w-0">
             <p className="max-w-md font-display text-4xl font-bold leading-[1.05] tracking-tight text-paper sm:text-5xl">
@@ -97,14 +83,31 @@ export default function Footer() {
             · Sample prices and reviews
           </p>
         </div>
+      </div>
 
-        <Link
-          href="/"
-          aria-label={`${SHOP_NAME} home`}
-          className="mt-8 block whitespace-nowrap text-center font-display text-[clamp(3.25rem,20vw,12.5rem)] font-bold leading-[0.85] tracking-tight text-paper transition hover:text-paper/80 sm:mt-10"
-        >
-          {SHOP_NAME}
-        </Link>
+      <div className="relative isolate overflow-hidden">
+        <Image
+          src="/about.jpg"
+          alt=""
+          fill
+          loading="lazy"
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+        <div aria-hidden="true" className="absolute inset-0 bg-charcoal/75" />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-b from-charcoal/70 via-charcoal/25 to-charcoal/85"
+        />
+        <div className="relative mx-auto max-w-6xl px-4 pb-24 pt-10 sm:px-6 sm:pt-12 lg:px-8 lg:pb-12">
+          <Link
+            href="/"
+            aria-label={`${SHOP_NAME} home`}
+            className="block whitespace-nowrap text-center font-display text-[clamp(3.25rem,20vw,12.5rem)] font-bold leading-[0.85] tracking-tight text-paper transition hover:text-paper/80"
+          >
+            {SHOP_NAME}
+          </Link>
+        </div>
       </div>
     </footer>
   );
