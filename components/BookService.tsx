@@ -104,7 +104,7 @@ export default function BookService() {
             </div>
             <button
               type="submit"
-              className="mt-6 inline-flex w-full items-center justify-center rounded-full border border-brake rounded-full border border-brake bg-brake px-7 py-3.5 text-sm font-semibold text-paper transition hover:border-brakedeep hover:border-brakedeep hover:bg-brakedeep sm:w-auto"
+              className="mt-6 inline-flex w-full items-center justify-center rounded-full border border-brake bg-brake px-7 py-3.5 text-sm font-semibold text-paper transition hover:border-brakedeep hover:bg-brakedeep sm:w-auto"
             >
               Book on WhatsApp
             </button>

@@ -6,7 +6,14 @@ export type ServiceItem = {
   price: string;
   priceNote: string;
   image: string;
+  /** Crop focal point, so each thumb frames its subject. */
+  imagePosition: string;
 };
+
+// Photos are matched to jobs by what they actually show, and no
+// photo repeats in the list: diagnostics is the circuit-board
+// close-up, oil is the pour, brakes crop to the front wheel,
+// engine is the open bay, AC is the belt and compressor pulleys.
 
 export const services: ServiceItem[] = [
   {
@@ -17,7 +24,8 @@ export const services: ServiceItem[] = [
       "We start with a structured check: scan tools, visual inspection, and a short road test when needed. You leave with a plain language report, not a vague guess.",
     price: "from ₦15,000",
     priceNote: "Computer scan, checks and a clear report",
-    image: "/service-diagnostics.jpg",
+    image: "/contact.jpg",
+    imagePosition: "60% center",
   },
   {
     slug: "oil-and-filters",
@@ -27,7 +35,8 @@ export const services: ServiceItem[] = [
       "Fresh oil, the right filter, and a quick look at other fluids. We stick to intervals that match how you drive, not a one size sales pitch.",
     price: "from ₦40,000",
     priceNote: "Oil, filter and labour for most cars",
-    image: "/service-oil.jpg",
+    image: "/service-brakes.jpg",
+    imagePosition: "center",
   },
   {
     slug: "brakes",
@@ -37,7 +46,8 @@ export const services: ServiceItem[] = [
       "From squeaks to soft pedals, we measure wear, flush fluid when it is due, and only replace what your stopping power actually needs.",
     price: "from ₦30,000",
     priceNote: "Brake pads and labour, per axle",
-    image: "/service-brakes.jpg",
+    image: "/process.jpg",
+    imagePosition: "72% 68%",
   },
   {
     slug: "engine-and-cooling",
@@ -47,7 +57,8 @@ export const services: ServiceItem[] = [
       "Belts, hoses, thermostats, and coolant flushes get checked as a system. We find the leak or weak part before heat turns into a roadside stop.",
     price: "from ₦20,000",
     priceNote: "Cooling system check and pressure test",
-    image: "/service-engine.jpg",
+    image: "/service-oil.jpg",
+    imagePosition: "center",
   },
   {
     slug: "electrical",
@@ -58,6 +69,7 @@ export const services: ServiceItem[] = [
     price: "from ₦15,000",
     priceNote: "Fault tracing for battery and wiring issues",
     image: "/service-electrical.jpg",
+    imagePosition: "35% center",
   },
   {
     slug: "ac",
@@ -67,6 +79,7 @@ export const services: ServiceItem[] = [
       "We pressure test for leaks, recharge correctly, and check compressor health so cold air lasts longer than a quick top up.",
     price: "from ₦25,000",
     priceNote: "AC regas with a leak check",
-    image: "/service-ac.jpg",
+    image: "/cta-bg.jpg",
+    imagePosition: "78% center",
   },
 ];

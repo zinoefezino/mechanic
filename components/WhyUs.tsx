@@ -29,13 +29,14 @@ export default function WhyUs({ preview = false }: WhyUsProps) {
       <section className="bg-charcoal">
         <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-2 lg:items-center lg:px-8">
           <Reveal>
-          <div className="relative min-h-[320px] min-w-0 overflow-hidden rounded-2xl">
+          <div className="group relative aspect-[4/3] min-w-0 overflow-hidden rounded-2xl lg:aspect-auto lg:min-h-[420px]">
             <Image
               src="/why-us.jpg"
               alt="Summit Auto technician inspecting a vehicle in Warri"
               fill
+              loading="lazy"
               sizes="(max-width: 1024px) 100vw, 50vw"
-              className="max-w-full object-cover"
+              className="photo-zoom max-w-full object-cover object-[65%_center]"
             />
           </div>
           </Reveal>
@@ -109,13 +110,14 @@ export default function WhyUs({ preview = false }: WhyUsProps) {
             </div>
           </div>
           <Reveal>
-          <div className="relative min-h-[380px] min-w-0 overflow-hidden rounded-2xl">
+          <div className="group relative aspect-[3/4] min-w-0 overflow-hidden rounded-2xl sm:aspect-[4/3] lg:aspect-auto lg:min-h-[460px]">
             <Image
               src="/about.jpg"
               alt="Workshop bay at Summit Auto in Warri"
               fill
+              loading="lazy"
               sizes="(max-width: 1024px) 100vw, 50vw"
-              className="max-w-full object-cover"
+              className="photo-zoom max-w-full object-cover object-[30%_center]"
             />
           </div>
           </Reveal>

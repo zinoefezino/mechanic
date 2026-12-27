@@ -97,8 +97,11 @@ export default function Process({ preview = false }: ProcessProps) {
                   src={stepImages[index]}
                   alt={`${item.title} step at Summit Auto`}
                   fill
+                  loading="lazy"
                   sizes="100vw"
-                  className="object-cover"
+                  className={`object-cover ${
+                    reverse ? "object-[30%_center]" : "object-[70%_center]"
+                  }`}
                 />
 
                 {/* Copy panel sits on one side of the same box */}

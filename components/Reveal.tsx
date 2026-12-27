@@ -1,8 +1,8 @@
 "use client";
 
 import {
-  Children,
   cloneElement,
+  isValidElement,
   useEffect,
   useId,
   useState,
@@ -32,8 +32,11 @@ type RevealProps = {
  */
 export default function Reveal({ children, delay = 0 }: RevealProps) {
   const generatedId = useId();
-  const child = Children.only(children);
-  const id = child.props.id ?? generatedId;
+  // A server-rendered child can arrive as a lazy payload instead of
+  // a plain element during prerender. Cloning that throws, so those
+  // children get a plain wrapper div carrying the reveal classes.
+  const child = isValidElement(children) ? children : null;
+  const id = child?.props.id ?? generatedId;
   const [visible, setVisible] = useState(false);
   const [settled, setSettled] = useState(false);
 
@@ -68,6 +71,25 @@ export default function Reveal({ children, delay = 0 }: RevealProps) {
     const timer = window.setTimeout(() => setSettled(true), delay + 800);
     return () => window.clearTimeout(timer);
   }, [visible, settled, delay]);
+
+  if (!child) {
+    return (
+      <div
+        id={id}
+        className={[
+          "reveal",
+          "h-full min-w-0",
+          visible ? "is-visible" : "",
+          settled ? "reveal-settled" : "",
+        ]
+          .filter(Boolean)
+          .join(" ")}
+        style={{ "--reveal-delay": `${delay}ms` } as CSSProperties}
+      >
+        {children}
+      </div>
+    );
+  }
 
   return cloneElement(child, {
     id,
