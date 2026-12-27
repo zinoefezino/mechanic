@@ -1,4 +1,4 @@
-// Single source of truth for the sample workshop's facts, so the
+// Single source of truth for the workshop's facts, so the
 // homepage, services, contact page and footer never disagree.
 export const SHOP_NAME = "Summit Auto";
 export const SHOP_AREA = "Effurun";
@@ -14,11 +14,11 @@ export function whatsappUrl(message: string) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
 
-// Every generic WhatsApp button on this sample site carries this
+// Every generic WhatsApp button on this site carries this
 // message, so enquiries about buying a site like this land ready
 // to answer.
 export const WHATSAPP_URL = whatsappUrl(
-  "Hi, I saw the mechanic sample website and I want one for my workshop.",
+  "Hi, I saw the Summit Auto website and I want one for my workshop.",
 );
 
 export const NAV_LINKS = [

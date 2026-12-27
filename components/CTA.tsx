@@ -10,7 +10,8 @@ import {
 } from "@/lib/site";
 
 // Final call to action, deliberately unlike every section above it:
-// full-bleed workshop photo instead of a card, the heading set wide
+// full-bleed workshop photo (used nowhere else on the site, and
+// different from the hero) instead of a card, the heading set wide
 // across the frame, and the actions in a ruled bar along the bottom
 // with the workshop facts beside them. The overlay is darkest on
 // the left, where the words sit, so the photo shows on the right
@@ -19,12 +20,12 @@ export default function CTA() {
   return (
     <section className="relative isolate overflow-hidden bg-charcoal">
       <Image
-        src="/cta-bg.jpg"
-        alt="Engine belts and pulleys in the Summit Auto workshop"
+        src="/process.jpg"
+        alt="Car in the Summit Auto workshop bay"
         fill
         loading="lazy"
         sizes="100vw"
-        className="object-cover object-[70%_center]"
+        className="object-cover object-[72%_center]"
       />
       <div
         aria-hidden="true"
