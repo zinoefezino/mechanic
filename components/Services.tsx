@@ -34,10 +34,10 @@ export default function Services({ preview = false }: ServicesProps) {
           {preview && (
             <a
               href="/services"
-              className="inline-flex w-fit shrink-0 items-center justify-center gap-2 rounded-full border border-brake bg-brake px-7 py-3.5 text-sm font-semibold text-paper transition hover:border-brakedeep hover:bg-brakedeep"
+              className="inline-flex w-fit shrink-0 items-center justify-center gap-2 rounded-full border border-charcoal/35 bg-transparent px-6 py-3 text-sm font-semibold text-charcoal transition hover:border-charcoal hover:bg-transparent"
             >
               All services
-              <HugeiconsIcon icon={ArrowRight01Icon} size={18} strokeWidth={2} />
+              <HugeiconsIcon icon={ArrowRight01Icon} size={18} strokeWidth={2} className="text-brake" />
             </a>
           )}
         </div>

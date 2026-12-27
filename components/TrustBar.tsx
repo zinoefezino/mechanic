@@ -26,10 +26,10 @@ export default function TrustBar() {
         <div className="mx-auto max-w-6xl overflow-hidden rounded-md border border-steel/20 bg-white shadow-sm">
           {/* Job-sheet header, torn along the dashed line below it. */}
           <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-dashed border-steel/30 px-5 py-3 sm:px-8">
-            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-charcoal sm:text-xs sm:tracking-[0.18em]">
+            <p className="text-sm font-bold text-charcoal">
               Summit Auto · Job sheet
             </p>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-steel sm:text-xs sm:tracking-[0.18em]">
+            <p className="text-sm font-medium text-steel">
               Effurun, Warri
             </p>
           </div>
@@ -44,7 +44,7 @@ export default function TrustBar() {
                 are written down and agreed with you. No vague diagnosis, no
                 surprise invoice at handover.
               </p>
-              <p className="mt-6 inline-block -rotate-2 rounded-sm border-2 border-brake px-3 py-1 font-display text-lg font-bold uppercase tracking-widest text-brake">
+              <p className="mt-6 inline-block -rotate-2 rounded-sm border-2 border-brake px-3 py-1 font-display text-xl font-bold text-brake">
                 Price agreed first
               </p>
             </div>
