@@ -67,9 +67,11 @@ export default function Header() {
           <div className="justify-self-end">
             <a
               href={`tel:${SHOP_PHONE_TEL}`}
-              className="hidden items-center gap-2 rounded-full border border-brake bg-brake px-7 py-3.5 text-sm font-semibold text-paper transition hover:border-brakedeep hover:bg-brakedeep lg:inline-flex"
+              className="hidden items-center gap-2.5 rounded-full border border-charcoal bg-charcoal py-2 pl-2 pr-6 text-sm font-semibold text-paper transition hover:border-steel hover:bg-steel lg:inline-flex"
             >
-              <HugeiconsIcon icon={Call02Icon} size={20} strokeWidth={1.6} />
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brake text-paper">
+                <HugeiconsIcon icon={Call02Icon} size={18} strokeWidth={1.75} />
+              </span>
               {SHOP_PHONE_DISPLAY}
             </a>
 
@@ -156,9 +158,11 @@ export default function Header() {
         <div className="px-4 sm:px-6 mt-6">
           <a
             href={`tel:${SHOP_PHONE_TEL}`}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-brake bg-brake px-7 py-3.5 text-sm font-semibold text-paper transition hover:border-brakedeep hover:bg-brakedeep"
+            className="inline-flex w-full items-center justify-center gap-2.5 rounded-full border border-brake bg-brake py-2 pl-2 pr-6 text-sm font-semibold text-paper transition hover:border-brakedeep hover:bg-brakedeep"
           >
-            <HugeiconsIcon icon={Call02Icon} size={20} strokeWidth={1.6} />
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-paper text-brake">
+              <HugeiconsIcon icon={Call02Icon} size={18} strokeWidth={1.75} />
+            </span>
             {SHOP_PHONE_DISPLAY}
           </a>
         </div>

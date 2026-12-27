@@ -74,14 +74,16 @@ export default function WhyUs({ preview = false }: WhyUsProps) {
             </div>
             <a
               href="/about"
-              className="mt-8 inline-flex items-center justify-center gap-2 rounded-full border border-brake bg-brake px-7 py-3.5 text-sm font-semibold text-paper transition hover:border-brakedeep hover:bg-brakedeep"
+              className="group mt-8 inline-flex items-center justify-center gap-3 rounded-full border border-paper bg-paper py-2 pl-7 pr-2 text-sm font-semibold text-charcoal transition hover:border-white hover:bg-white"
             >
               Our story
-              <HugeiconsIcon
-                icon={ArrowRight01Icon}
-                size={18}
-                strokeWidth={2}
-              />
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brake text-paper transition group-hover:bg-brakedeep">
+                <HugeiconsIcon
+                  icon={ArrowRight01Icon}
+                  size={18}
+                  strokeWidth={2}
+                />
+              </span>
             </a>
           </div>
         </div>

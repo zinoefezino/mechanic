@@ -28,14 +28,16 @@ export default function Hero() {
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
             <a
               href="/contact"
-              className="inline-flex w-fit items-center justify-center gap-2 rounded-full border border-brake bg-brake px-7 py-3.5 text-sm font-semibold text-paper transition hover:border-brakedeep hover:bg-brakedeep"
+              className="group inline-flex w-fit items-center justify-center gap-3 rounded-full border border-brake bg-brake py-2 pl-7 pr-2 text-sm font-semibold text-paper transition hover:border-brakedeep hover:bg-brakedeep"
             >
               Book a service
-              <HugeiconsIcon
-                icon={ArrowRight01Icon}
-                size={18}
-                strokeWidth={2}
-              />
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-paper text-brake transition group-hover:text-brakedeep">
+                <HugeiconsIcon
+                  icon={ArrowRight01Icon}
+                  size={18}
+                  strokeWidth={2}
+                />
+              </span>
             </a>
             <a
               href="/services"

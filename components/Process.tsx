@@ -35,10 +35,12 @@ export default function Process({ preview = false }: ProcessProps) {
             </div>
             <a
               href="/process"
-              className="inline-flex w-fit items-center justify-center gap-2 rounded-full border border-brake bg-brake px-7 py-3.5 text-sm font-semibold text-paper transition hover:border-brakedeep hover:bg-brakedeep"
+              className="group inline-flex w-fit items-center justify-center gap-3 rounded-full border border-charcoal bg-charcoal py-2 pl-7 pr-2 text-sm font-semibold text-paper transition hover:border-steel hover:bg-steel"
             >
               See the process
-              <HugeiconsIcon icon={ArrowRight01Icon} size={18} strokeWidth={2} />
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brake text-paper">
+                <HugeiconsIcon icon={ArrowRight01Icon} size={18} strokeWidth={2} />
+              </span>
             </a>
           </div>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -47,7 +49,7 @@ export default function Process({ preview = false }: ProcessProps) {
               <article
                 className="min-w-0 rounded-2xl border border-steel/15 bg-white p-6"
               >
-                <span className="text-xs font-bold tracking-widest text-brake">
+                <span className="text-sm font-bold text-brake">
                   {item.step}
                 </span>
                 <span className="mt-3 flex h-11 w-11 items-center justify-center rounded-xl bg-brake text-paper">
@@ -111,7 +113,7 @@ export default function Process({ preview = false }: ProcessProps) {
                   }`}
                 >
                   <div className="flex w-full flex-col justify-center bg-paper/95 p-6 backdrop-blur-[2px] sm:p-8 lg:w-[48%] lg:p-10">
-                    <span className="text-xs font-bold tracking-widest text-brake">
+                    <span className="text-sm font-bold text-brake">
                       {item.step}
                     </span>
                     <span className="mt-4 flex h-11 w-11 items-center justify-center rounded-xl bg-brake text-paper">

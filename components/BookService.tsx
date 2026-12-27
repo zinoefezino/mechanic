@@ -1,6 +1,8 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { WhatsappIcon } from "@hugeicons/core-free-icons";
 import { services } from "@/lib/services";
 import { whatsappUrl } from "@/lib/site";
 
@@ -104,9 +106,12 @@ export default function BookService() {
             </div>
             <button
               type="submit"
-              className="mt-6 inline-flex w-full items-center justify-center rounded-full border border-brake bg-brake px-7 py-3.5 text-sm font-semibold text-paper transition hover:border-brakedeep hover:bg-brakedeep sm:w-auto"
+              className="mt-6 inline-flex w-full items-center justify-center gap-3 rounded-full border border-charcoal bg-charcoal py-2 pl-7 pr-2 text-sm font-semibold text-paper transition hover:border-steel hover:bg-steel sm:w-auto"
             >
               Book on WhatsApp
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brake text-paper">
+                <HugeiconsIcon icon={WhatsappIcon} size={18} strokeWidth={1.75} />
+              </span>
             </button>
             <p className="mt-3 text-sm text-steel">
               This opens WhatsApp with your details filled in. Nothing is sent
