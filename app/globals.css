@@ -3,18 +3,98 @@
 @theme inline {
   --color-charcoal: #201d1a;
   --color-paper: #f7f4ee;
-  --color-brake: #c1272d;
-  --color-brakedeep: #6e1414;
+  /* The brand colour reads the preview variable first, so the Zee
+     Web Studio customiser can recolour the whole site live. */
+  --color-brake: var(--preview-brand, #c1272d);
+  --color-brakedeep: var(--preview-brand-dark, #6e1414);
   --color-steel: #55524c;
-  --font-sans: var(--font-bricolage);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-barlow-condensed);
 }
 
 html {
   scroll-behavior: auto;
 }
 
+/* Nothing shakes sideways on mobile: clip any stray horizontal
+   overflow at the root, keep media inside its container, and let
+   grid items shrink instead of pushing the page wider. */
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
 body {
   background: #f7f4ee;
   color: #201d1a;
-  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+img,
+video,
+svg {
+  max-width: 100%;
+}
+
+.grid > * {
+  min-width: 0;
+}
+
+/* Display headings in Barlow Condensed, bold and tight, for the
+   workshop feel. Long words wrap instead of pushing past the edge
+   of a phone screen. */
+h1,
+h2,
+h3 {
+  font-family: var(--font-barlow-condensed), var(--font-inter), sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  overflow-wrap: break-word;
+}
+
+/* Motion: cards and images only. Text and headings never animate.
+   Only opacity and translateY move, so there is no layout shift,
+   no clipped badges, and reveals can never push the page sideways
+   or make it shake on mobile. */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.55s ease-out,
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+.reveal-settled {
+  transition-delay: 0ms;
+  will-change: auto;
+}
+
+/* Hero photo settles from a slight zoom on load. The words stay put. */
+@keyframes hero-zoom {
+  from {
+    transform: scale(1.1);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+.hero-image {
+  animation: hero-zoom 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .hero-image {
+    animation: none;
+  }
 }

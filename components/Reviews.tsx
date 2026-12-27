@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Reveal from "@/components/Reveal";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   QuoteUpIcon,
@@ -11,22 +12,22 @@ import {
 
 const reviews = [
   {
-    name: "Adaeze O.",
-    role: "Toyota Camry owner",
+    name: "Efe O.",
+    role: "Toyota Corolla owner, Effurun",
     quote:
-      "They found a cooling leak another shop missed, explained the options, and had me back on the road the same afternoon.",
+      "They scanned the car, showed me the fault and agreed the price before touching anything. The overheating problem has not come back.",
   },
   {
-    name: "Chinedu K.",
-    role: "Honda Accord owner",
+    name: "Blessing A.",
+    role: "Honda Accord owner, Warri",
     quote:
-      "Transparent pricing and no pressure. My brakes feel solid again and the team kept me updated with photos.",
+      "My brake pads were changed the same day and the price matched what they told me on WhatsApp. No stories, no surprise bill.",
   },
   {
-    name: "Funke B.",
-    role: "Hyundai Tucson owner",
+    name: "Tega M.",
+    role: "Hyundai Tucson owner, Uvwie",
     quote:
-      "AC service was quick and thorough. Summit Auto is now my default workshop whenever something feels off.",
+      "The AC was regassed after a proper leak check, not just topped up. It has stayed cold for months and the car was ready when they promised.",
   },
 ];
 
@@ -44,11 +45,8 @@ export default function Reviews() {
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl">
-            <p className="text-sm font-semibold uppercase tracking-wider text-brake">
-              Reviews
-            </p>
-            <h2 className="mt-2 text-3xl font-bold tracking-tight text-paper sm:text-4xl">
-              Drivers who trust Summit Auto
+            <h2 className="text-4xl font-bold tracking-tight text-paper sm:text-5xl">
+              What Warri drivers say
             </h2>
           </div>
           <div className="flex items-center gap-3">
@@ -56,7 +54,7 @@ export default function Reviews() {
               type="button"
               onClick={prev}
               aria-label="Previous review"
-              className="flex h-11 w-11 items-center justify-center border border-paper/25 text-paper transition hover:border-paper hover:text-brake"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-paper/25 bg-transparent text-paper transition hover:border-paper hover:bg-transparent hover:text-brake"
             >
               <HugeiconsIcon icon={ArrowLeft01Icon} size={22} strokeWidth={1.75} />
             </button>
@@ -64,14 +62,15 @@ export default function Reviews() {
               type="button"
               onClick={next}
               aria-label="Next review"
-              className="flex h-11 w-11 items-center justify-center border border-paper/25 text-paper transition hover:border-paper hover:text-brake"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-paper/25 bg-transparent text-paper transition hover:border-paper hover:bg-transparent hover:text-brake"
             >
               <HugeiconsIcon icon={ArrowRight01Icon} size={22} strokeWidth={1.75} />
             </button>
           </div>
         </div>
 
-        <div className="relative mt-10 border border-white/10 bg-charcoal p-8 sm:p-10 lg:p-14">
+        <Reveal>
+        <div className="relative mt-10 min-w-0 rounded-2xl border border-white/10 bg-charcoal p-8 sm:p-10 lg:p-14">
           <span className="text-brake">
             <HugeiconsIcon icon={QuoteUpIcon} size={36} strokeWidth={1.5} />
           </span>
@@ -91,6 +90,11 @@ export default function Reviews() {
             <p className="mt-1 text-sm text-paper/55">{review.role}</p>
           </div>
         </div>
+        </Reveal>
+        <p className="mt-6 text-sm text-paper/50">
+          Sample reviews for this sample website. Real customer reviews
+          replace these on a live site.
+        </p>
       </div>
     </section>
   );

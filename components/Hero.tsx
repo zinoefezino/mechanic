@@ -11,29 +11,26 @@ export default function Hero() {
         fill
         priority
         sizes="100vw"
-        className="object-cover object-center"
+        className="hero-image object-cover object-center"
       />
       <div className="absolute inset-0 bg-charcoal/70" />
 
       <div className="relative mx-auto flex min-h-[88svh] max-w-6xl flex-col justify-end px-4 pb-16 pt-28 sm:px-6 sm:pb-20 lg:justify-center lg:px-8 lg:pb-28 lg:pt-32">
         <div className="max-w-2xl">
-          {/* <p className="font-medium uppercase tracking-[0.14em] text-brake text-xs sm:text-sm">
-            Auto repair
-          </p> */}
-          <h1 className="mt-4 text-4xl font-bold leading-[1.05] tracking-tight text-paper sm:text-5xl lg:text-6xl">
-            Honest car care. Clear diagnostics. Solid repairs.
+          <h1 className="mt-4 text-5xl font-bold leading-[1.02] tracking-tight text-paper sm:text-6xl lg:text-7xl">
+            Mechanic in Effurun, Warri. Clear prices, solid repairs.
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-paper/75 sm:text-lg">
-            Summit Auto keeps your vehicle road ready with transparent checks,
-            fair pricing, and technicians who explain every finding before we
-            touch a bolt.
+            Summit Auto keeps your car road ready with clear diagnostics,
+            prices agreed before work starts, and technicians who explain
+            every finding in plain language.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
             <a
               href="/contact"
-              className="inline-flex w-fit items-center justify-center gap-2 bg-brake px-7 py-3.5 text-sm font-semibold text-paper transition hover:bg-brakedeep"
+              className="inline-flex w-fit items-center justify-center gap-2 rounded-full border border-brake bg-brake px-7 py-3.5 text-sm font-semibold text-paper transition hover:border-brakedeep hover:bg-brakedeep"
             >
-              Book service
+              Book a service
               <HugeiconsIcon
                 icon={ArrowRight01Icon}
                 size={18}
@@ -42,7 +39,7 @@ export default function Hero() {
             </a>
             <a
               href="/services"
-              className="inline-flex w-fit items-center justify-center border border-paper/35 bg-transparent px-7 py-3.5 text-sm font-semibold text-paper transition hover:border-paper"
+              className="inline-flex w-fit items-center justify-center rounded-full border border-paper/35 bg-transparent px-7 py-3.5 text-sm font-semibold text-paper transition hover:border-paper hover:bg-transparent"
             >
               View services
             </a>

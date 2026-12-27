@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import { useEffect, useState } from "react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
@@ -40,12 +42,12 @@ export default function Header() {
         }`}
       >
         <div className="mx-auto grid h-16 max-w-6xl grid-cols-[1fr_auto] items-center gap-4 px-4 sm:px-6 lg:grid-cols-[1fr_auto_1fr] lg:px-8">
-          <a
+          <Link
             href="/"
-            className="justify-self-start text-xl font-bold tracking-tight text-charcoal sm:text-2xl"
+            className="min-w-0 justify-self-start font-display text-2xl font-bold tracking-tight text-charcoal sm:text-3xl"
           >
             {SHOP_NAME}
-          </a>
+          </Link>
 
           <nav
             aria-label="Primary"
@@ -65,7 +67,7 @@ export default function Header() {
           <div className="justify-self-end">
             <a
               href={`tel:${SHOP_PHONE_TEL}`}
-              className="hidden items-center gap-2 bg-brake px-7 py-3.5 text-sm font-semibold text-paper transition hover:bg-brakedeep lg:inline-flex"
+              className="hidden items-center gap-2 rounded-full border border-brake bg-brake px-7 py-3.5 text-sm font-semibold text-paper transition hover:border-brakedeep hover:bg-brakedeep lg:inline-flex"
             >
               <HugeiconsIcon icon={Call02Icon} size={20} strokeWidth={1.6} />
               {SHOP_PHONE_DISPLAY}
@@ -77,7 +79,7 @@ export default function Header() {
                 onClick={() => setIsMenuOpen(true)}
                 aria-expanded={false}
                 aria-label="Open menu"
-                className="flex h-11 w-11 items-center justify-center lg:hidden"
+                className="flex h-11 w-11 items-center justify-center rounded-full lg:hidden"
               >
                 <HugeiconsIcon
                   icon={Menu01Icon}
@@ -112,7 +114,7 @@ export default function Header() {
         ${isMenuOpen ? "translate-x-0" : "translate-x-full"}`}
       >
         <div className="flex h-16 items-center justify-between px-4 sm:px-6 border-b border-steel/10">
-          <span className="text-xl font-bold tracking-tight text-charcoal sm:text-2xl">
+          <span className="min-w-0 font-display text-2xl font-bold tracking-tight text-charcoal sm:text-3xl">
             {SHOP_NAME}
           </span>
           <button
@@ -154,7 +156,7 @@ export default function Header() {
         <div className="px-4 sm:px-6 mt-6">
           <a
             href={`tel:${SHOP_PHONE_TEL}`}
-            className="inline-flex w-full items-center justify-center gap-2 bg-brake px-7 py-3.5 text-sm font-semibold text-paper transition hover:bg-brakedeep"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-brake bg-brake px-7 py-3.5 text-sm font-semibold text-paper transition hover:border-brakedeep hover:bg-brakedeep"
           >
             <HugeiconsIcon icon={Call02Icon} size={20} strokeWidth={1.6} />
             {SHOP_PHONE_DISPLAY}

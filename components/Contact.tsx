@@ -1,93 +1,105 @@
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   Call02Icon,
-  Mail01Icon,
   Location01Icon,
   Clock01Icon,
+  WhatsappIcon,
 } from "@hugeicons/core-free-icons";
 import ContactForm from "@/components/ContactForm";
+import Reveal from "@/components/Reveal";
 import {
-  SHOP_EMAIL,
+  SHOP_HOURS,
   SHOP_LOCATION,
   SHOP_PHONE_DISPLAY,
   SHOP_PHONE_TEL,
+  WHATSAPP_URL,
 } from "@/lib/site";
+
+const cards = [
+  {
+    icon: Call02Icon,
+    label: "Phone",
+    value: SHOP_PHONE_DISPLAY,
+    href: `tel:${SHOP_PHONE_TEL}`,
+  },
+  {
+    icon: WhatsappIcon,
+    label: "WhatsApp",
+    value: SHOP_PHONE_DISPLAY,
+    href: WHATSAPP_URL,
+  },
+  {
+    icon: Location01Icon,
+    label: "Workshop",
+    value: SHOP_LOCATION,
+  },
+  {
+    icon: Clock01Icon,
+    label: "Hours",
+    value: `${SHOP_HOURS}. Sunday closed.`,
+  },
+];
 
 export default function Contact() {
   return (
     <section className="bg-charcoal">
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-        <div className="max-w-2xl">
-          <p className="text-sm font-semibold uppercase tracking-wider text-brake">Contact</p>
-          <h2 className="mt-2 text-3xl font-bold tracking-tight text-paper sm:text-4xl">
-            Book a visit or ask a question
+        <div className="min-w-0 max-w-2xl">
+          <h2 className="text-4xl font-bold tracking-tight text-paper sm:text-5xl">
+            Book a visit in Warri or ask a question
           </h2>
           <p className="mt-3 text-paper/65">
-            Share a few details and we will get back to you shortly.
+            Share a few details and your enquiry opens on WhatsApp, ready to
+            send. We confirm your slot and the price there.
           </p>
         </div>
 
         <div className="mt-10 grid gap-8 lg:grid-cols-[1.2fr_0.8fr]">
-          <div className="border border-white/8 bg-steel/40 p-6 sm:p-8">
+          <div className="min-w-0 rounded-2xl border border-white/8 bg-steel/40 p-6 sm:p-8">
             <ContactForm />
           </div>
 
-          <aside className="space-y-4">
-            <div className="border border-white/8 bg-steel/40 p-5">
-              <div className="flex items-start gap-3">
-                <span className="flex h-10 w-10 items-center justify-center bg-brake/15 text-brake">
-                  <HugeiconsIcon icon={Call02Icon} size={20} strokeWidth={1.75} />
-                </span>
-                <div>
-                  <p className="text-sm font-semibold text-paper">Phone</p>
-                  <a
-                    href={`tel:${SHOP_PHONE_TEL}`}
-                    className="mt-1 block text-sm text-paper/70 transition hover:text-brake"
-                  >
-                    {SHOP_PHONE_DISPLAY}
-                  </a>
+          <aside className="min-w-0 space-y-4">
+            {cards.map((card, index) => (
+              <Reveal key={card.label} delay={index * 80}>
+                <div className="min-w-0 rounded-2xl border border-white/8 bg-steel/40 p-5">
+                  <div className="flex items-start gap-3">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brake/15 text-brake">
+                      <HugeiconsIcon
+                        icon={card.icon}
+                        size={20}
+                        strokeWidth={1.75}
+                      />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-sm font-semibold text-paper">
+                        {card.label}
+                      </p>
+                      {card.href ? (
+                        <a
+                          href={card.href}
+                          target={
+                            card.href.startsWith("http") ? "_blank" : undefined
+                          }
+                          rel={
+                            card.href.startsWith("http")
+                              ? "noopener noreferrer"
+                              : undefined
+                          }
+                          className="mt-1 block break-words text-sm text-paper/70 transition hover:text-brake"
+                        >
+                          {card.value}
+                        </a>
+                      ) : (
+                        <p className="mt-1 break-words text-sm text-paper/70">
+                          {card.value}
+                        </p>
+                      )}
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </div>
-            <div className="border border-white/8 bg-steel/40 p-5">
-              <div className="flex items-start gap-3">
-                <span className="flex h-10 w-10 items-center justify-center bg-brake/15 text-brake">
-                  <HugeiconsIcon icon={Mail01Icon} size={20} strokeWidth={1.75} />
-                </span>
-                <div>
-                  <p className="text-sm font-semibold text-paper">Email</p>
-                  <a
-                    href={`mailto:${SHOP_EMAIL}`}
-                    className="mt-1 block text-sm text-paper/70 transition hover:text-brake"
-                  >
-                    {SHOP_EMAIL}
-                  </a>
-                </div>
-              </div>
-            </div>
-            <div className="border border-white/8 bg-steel/40 p-5">
-              <div className="flex items-start gap-3">
-                <span className="flex h-10 w-10 items-center justify-center bg-brake/15 text-brake">
-                  <HugeiconsIcon icon={Location01Icon} size={20} strokeWidth={1.75} />
-                </span>
-                <div>
-                  <p className="text-sm font-semibold text-paper">Location</p>
-                  <p className="mt-1 text-sm text-paper/70">{SHOP_LOCATION}</p>
-                </div>
-              </div>
-            </div>
-            <div className="border border-white/8 bg-steel/40 p-5">
-              <div className="flex items-start gap-3">
-                <span className="flex h-10 w-10 items-center justify-center bg-brake/15 text-brake">
-                  <HugeiconsIcon icon={Clock01Icon} size={20} strokeWidth={1.75} />
-                </span>
-                <div>
-                  <p className="text-sm font-semibold text-paper">Hours</p>
-                  <p className="mt-1 text-sm text-paper/70">Mon to Sat, 8:00 AM to 6:00 PM</p>
-                  <p className="text-sm text-paper/70">Sunday closed</p>
-                </div>
-              </div>
-            </div>
+              </Reveal>
+            ))}
           </aside>
         </div>
       </div>
