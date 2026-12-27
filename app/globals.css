@@ -88,6 +88,15 @@ h3 {
   animation: hero-zoom 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+/* Photos ease in a touch when their row or card is hovered.
+   The image moves, never the words beside it. */
+.photo-zoom {
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.group:hover .photo-zoom {
+  transform: scale(1.06);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .reveal {
     opacity: 1;
@@ -96,5 +105,11 @@ h3 {
   }
   .hero-image {
     animation: none;
+  }
+  .photo-zoom {
+    transition: none;
+  }
+  .group:hover .photo-zoom {
+    transform: none;
   }
 }
