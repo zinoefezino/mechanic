@@ -73,21 +73,20 @@ export default function Footer() {
             reserved.
           </p>
           <p>
-            Sample website by{" "}
+            Website by{" "}
             <a
-              href="https://www.zeewebstudio.com/samples"
+              href="https://www.zeewebstudio.com/"
               className="font-semibold text-paper/85 underline decoration-paper/50 underline-offset-4 transition hover:text-paper"
             >
               Zee Web Studio
-            </a>{" "}
-            · Sample prices and reviews
+            </a>
           </p>
         </div>
       </div>
 
       <div className="relative isolate overflow-hidden">
         <Image
-          src="/about.jpg"
+          src="/service-diagnostics.jpg"
           alt=""
           fill
           loading="lazy"

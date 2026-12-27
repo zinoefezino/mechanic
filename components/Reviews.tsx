@@ -83,10 +83,6 @@ export default function Reviews() {
           </div>
         </div>
 
-        <p className="mt-6 text-sm text-paper/50">
-          Sample reviews for this sample website. Real customer reviews
-          replace these on a live site.
-        </p>
       </div>
     </section>
   );

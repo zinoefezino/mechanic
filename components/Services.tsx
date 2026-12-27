@@ -9,7 +9,7 @@ type ServicesProps = {
 };
 
 // Services as a workshop price list, not a card grid: one row per
-// job, photo thumb on the left, dotted leader running to the sample
+// job, photo thumb on the left, dotted leader running to the
 // price like a menu board on the workshop wall.
 export default function Services({ preview = false }: ServicesProps) {
   const items = preview ? services.slice(0, 3) : services;
@@ -21,7 +21,7 @@ export default function Services({ preview = false }: ServicesProps) {
           <div className="min-w-0 max-w-2xl">
             <h2 className="text-4xl font-bold tracking-tight sm:text-5xl">
               {preview
-                ? "Services and sample prices"
+                ? "Services and prices"
                 : "Everything your car needs under one roof"}
             </h2>
             <p className="mt-3 text-steel">
@@ -87,9 +87,8 @@ export default function Services({ preview = false }: ServicesProps) {
         </div>
 
         <p className="mt-6 text-sm text-steel">
-          Sample prices for this sample website. Your workshop prices replace
-          these, and parts are quoted for your exact car before any work
-          starts.
+          Parts are quoted for your exact car before any work starts, so
+          the price you agree is the price you pay.
         </p>
       </div>
     </section>

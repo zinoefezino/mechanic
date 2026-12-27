@@ -10,12 +10,10 @@ import Reveal from "@/components/Reveal";
 // Second section, workshop style: not a stats strip and not a tick
 // list, but the job sheet every repair starts on. The promise is on
 // the left, the facts are written as job-sheet lines on the right.
-// Sample workshop facts, kept believable. A real workshop replaces
-// these with its own hours, warranty and booking promise.
 const lines = [
   { icon: Clock01Icon, value: "Same day", label: "Slots for common jobs" },
   { icon: Wrench01Icon, value: "Price first", label: "Agreed before work starts" },
-  { icon: Shield01Icon, value: "90 days", label: "Sample repair warranty" },
+  { icon: Shield01Icon, value: "90 days", label: "Repair warranty" },
   { icon: Calendar03Icon, value: "Mon to Sat", label: "Open 8am to 6pm" },
 ];
 
@@ -73,10 +71,6 @@ export default function TrustBar() {
             </ul>
           </div>
 
-          <p className="border-t border-dashed border-steel/30 px-5 py-3 text-xs text-steel sm:px-8">
-            Sample workshop details. Your own hours, warranty and booking
-            promise replace these.
-          </p>
         </div>
       </Reveal>
     </section>

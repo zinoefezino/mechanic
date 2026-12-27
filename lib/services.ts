@@ -14,6 +14,8 @@ export type ServiceItem = {
 // photo repeats in the list: diagnostics is the circuit-board
 // close-up, oil is the pour, brakes crop to the front wheel,
 // engine is the open bay, AC is the belt and compressor pulleys.
+// The dark workshop-bay photo is reserved for the final CTA, so it
+// appears nowhere else on the site.
 
 export const services: ServiceItem[] = [
   {
@@ -46,8 +48,8 @@ export const services: ServiceItem[] = [
       "From squeaks to soft pedals, we measure wear, flush fluid when it is due, and only replace what your stopping power actually needs.",
     price: "from ₦30,000",
     priceNote: "Brake pads and labour, per axle",
-    image: "/process.jpg",
-    imagePosition: "72% 68%",
+    image: "/service-ac.jpg",
+    imagePosition: "24% 72%",
   },
   {
     slug: "engine-and-cooling",
