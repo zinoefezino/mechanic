@@ -7,7 +7,7 @@ import CTA from "@/components/CTA";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Learn why Summit Auto focuses on clear diagnostics, approved work, and honest repairs for local drivers.",
+    "Summit Auto is a mechanic workshop in Effurun, Warri, focused on clear diagnostics, approved work and honest repairs.",
 };
 
 export default function AboutPage() {

@@ -1,48 +1,36 @@
 "use client";
 
-import { FormEvent, useState } from "react";
-import { HugeiconsIcon } from "@hugeicons/react";
-import { Tick02Icon } from "@hugeicons/core-free-icons";
+import { FormEvent } from "react";
 import { services } from "@/lib/services";
+import { whatsappUrl } from "@/lib/site";
 
 const serviceTypes = [...services.map((service) => service.title), "Other"];
 
-export default function ContactForm() {
-  const [submitted, setSubmitted] = useState(false);
+const inputClass =
+  "w-full min-w-0 rounded-xl border border-white/10 bg-charcoal px-3.5 py-3 text-base text-paper outline-none transition placeholder:text-paper/35 focus:border-brake";
 
+// The form hands off to WhatsApp with the visitor's details filled
+// in. There is no fake success screen and nothing is sent until the
+// visitor presses send in WhatsApp.
+export default function ContactForm() {
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setSubmitted(true);
-  }
-
-  if (submitted) {
-    return (
-      <div className="flex min-h-[320px] flex-col items-center justify-center text-center">
-        <span className="flex h-14 w-14 items-center justify-center bg-brake text-paper">
-          <HugeiconsIcon icon={Tick02Icon} size={28} strokeWidth={2} />
-        </span>
-        <h3 className="mt-5 text-2xl font-semibold text-paper">
-          Request received
-        </h3>
-        <p className="mt-2 max-w-md text-sm text-paper/70">
-          Thanks for reaching out. A Summit Auto advisor will contact you soon
-          to confirm your slot.
-        </p>
-        <button
-          type="button"
-          onClick={() => setSubmitted(false)}
-          className="mt-6 inline-flex border border-white/15 px-7 py-3.5 text-sm font-semibold text-paper transition hover:border-paper"
-        >
-          Send another message
-        </button>
-      </div>
-    );
+    const data = new FormData(event.currentTarget);
+    const message = [
+      "Hello Summit Auto, I have an enquiry.",
+      `Name: ${String(data.get("name") ?? "").trim()}`,
+      `Phone: ${String(data.get("phone") ?? "").trim()}`,
+      `Car: ${String(data.get("vehicle") ?? "").trim()}`,
+      `Service: ${String(data.get("service") ?? "")}`,
+      `Message: ${String(data.get("message") ?? "").trim()}`,
+    ].join("\n");
+    window.open(whatsappUrl(message), "_blank", "noopener,noreferrer");
   }
 
   return (
     <form onSubmit={handleSubmit} className="grid gap-4 sm:grid-cols-2">
-      <label className="block sm:col-span-1">
-        <span className="mb-1.5 block text-xs font-medium text-paper/70">
+      <label className="block min-w-0">
+        <span className="mb-1.5 block text-sm font-medium text-paper/70">
           Name
         </span>
         <input
@@ -50,11 +38,11 @@ export default function ContactForm() {
           name="name"
           type="text"
           placeholder="Your full name"
-          className="w-full border border-white/10 bg-charcoal px-3.5 py-3 text-base text-paper outline-none transition placeholder:text-paper/35 focus:border-brake"
+          className={inputClass}
         />
       </label>
-      <label className="block sm:col-span-1">
-        <span className="mb-1.5 block text-xs font-medium text-paper/70">
+      <label className="block min-w-0">
+        <span className="mb-1.5 block text-sm font-medium text-paper/70">
           Phone
         </span>
         <input
@@ -62,31 +50,26 @@ export default function ContactForm() {
           name="phone"
           type="tel"
           placeholder="+234 ..."
-          className="w-full border border-white/10 bg-charcoal px-3.5 py-3 text-base text-paper outline-none transition placeholder:text-paper/35 focus:border-brake"
+          className={inputClass}
         />
       </label>
-      <label className="block sm:col-span-1">
-        <span className="mb-1.5 block text-xs font-medium text-paper/70">
-          Vehicle
+      <label className="block min-w-0">
+        <span className="mb-1.5 block text-sm font-medium text-paper/70">
+          Car
         </span>
         <input
           required
           name="vehicle"
           type="text"
-          placeholder="Make, model, year"
-          className="w-full border border-white/10 bg-charcoal px-3.5 py-3 text-base text-paper outline-none transition placeholder:text-paper/35 focus:border-brake"
+          placeholder="Toyota Corolla 2015"
+          className={inputClass}
         />
       </label>
-      <label className="block sm:col-span-1">
-        <span className="mb-1.5 block text-xs font-medium text-paper/70">
-          Service type
+      <label className="block min-w-0">
+        <span className="mb-1.5 block text-sm font-medium text-paper/70">
+          Service
         </span>
-        <select
-          required
-          name="service"
-          defaultValue=""
-          className="w-full border border-white/10 bg-charcoal px-3.5 py-3 text-base text-paper outline-none transition focus:border-brake"
-        >
+        <select required name="service" defaultValue="" className={inputClass}>
           <option value="" disabled>
             Select a service
           </option>
@@ -97,8 +80,8 @@ export default function ContactForm() {
           ))}
         </select>
       </label>
-      <label className="block sm:col-span-2">
-        <span className="mb-1.5 block text-xs font-medium text-paper/70">
+      <label className="block min-w-0 sm:col-span-2">
+        <span className="mb-1.5 block text-sm font-medium text-paper/70">
           Message
         </span>
         <textarea
@@ -106,16 +89,20 @@ export default function ContactForm() {
           name="message"
           rows={4}
           placeholder="What is going on with the car?"
-          className="w-full resize-y border border-white/10 bg-charcoal px-3.5 py-3 text-base text-paper outline-none transition placeholder:text-paper/35 focus:border-brake"
+          className={`${inputClass} resize-y`}
         />
       </label>
-      <div className="sm:col-span-2">
+      <div className="min-w-0 sm:col-span-2">
         <button
           type="submit"
-          className="inline-flex w-full items-center justify-center bg-brake px-7 py-3.5 text-sm font-semibold text-paper transition hover:bg-brakedeep sm:w-auto"
+          className="inline-flex w-full items-center justify-center rounded-full border border-brake bg-brake px-7 py-3.5 text-sm font-semibold text-paper transition hover:border-brakedeep hover:bg-brakedeep sm:w-auto"
         >
-          Send request
+          Send on WhatsApp
         </button>
+        <p className="mt-3 text-sm text-paper/55">
+          This opens WhatsApp with your details filled in. Nothing is sent
+          until you press send there.
+        </p>
       </div>
     </form>
   );

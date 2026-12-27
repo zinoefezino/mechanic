@@ -6,7 +6,7 @@ import CTA from "@/components/CTA";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Diagnostics, oil changes, brakes, engine cooling, electrical, and AC service from Summit Auto.",
+    "Sample prices for diagnostics, oil service, brake pads, electrical work and AC regas at Summit Auto in Effurun, Warri.",
 };
 
 export default function ServicesPage() {
