@@ -31,7 +31,7 @@ export default function WhyUs({ preview = false }: WhyUsProps) {
           <Reveal>
           <div className="group relative aspect-[4/3] min-w-0 overflow-hidden rounded-2xl lg:aspect-auto lg:min-h-[420px]">
             <Image
-              src="/why-us.jpg"
+              src="https://images.pexels.com/photos/4439588/pexels-photo-4439588.jpeg?auto=compress&cs=tinysrgb&w=1200"
               alt="Summit Auto technician inspecting a vehicle in Warri"
               fill
               loading="lazy"
@@ -114,7 +114,7 @@ export default function WhyUs({ preview = false }: WhyUsProps) {
           <Reveal>
           <div className="group relative aspect-[3/4] min-w-0 overflow-hidden rounded-2xl sm:aspect-[4/3] lg:aspect-auto lg:min-h-[460px]">
             <Image
-              src="/about.jpg"
+              src="https://images.pexels.com/photos/28153669/pexels-photo-28153669.jpeg?auto=compress&cs=tinysrgb&w=1200"
               alt="Workshop bay at Summit Auto in Warri"
               fill
               loading="lazy"

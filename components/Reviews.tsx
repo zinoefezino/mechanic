@@ -83,6 +83,9 @@ export default function Reviews() {
           </div>
         </div>
 
+        <p className="mt-6 text-xs text-paper/50">
+          Sample reviews shown to demonstrate this website design.
+        </p>
       </div>
     </section>
   );

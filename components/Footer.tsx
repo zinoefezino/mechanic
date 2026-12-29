@@ -73,7 +73,7 @@ export default function Footer() {
             reserved.
           </p>
           <p>
-            Website by{" "}
+            Sample website by{" "}
             <a
               href="https://www.zeewebstudio.com/"
               className="font-semibold text-paper/85 underline decoration-paper/50 underline-offset-4 transition hover:text-paper"
