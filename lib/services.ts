@@ -11,9 +11,8 @@ export type ServiceItem = {
 };
 
 // Photos are matched to jobs by what they actually show, and no
-// photo repeats in the list: diagnostics is the circuit-board
-// close-up, oil is the pour, brakes crop to the front wheel,
-// engine is the open bay, AC is the belt and compressor pulleys.
+// photo repeats in the list. People shown are Black mechanics at
+// work; the AC photo is the belt and compressor pulleys.
 // The dark workshop-bay photo is reserved for the final CTA, so it
 // appears nowhere else on the site.
 
@@ -26,7 +25,7 @@ export const services: ServiceItem[] = [
       "We start with a structured check: scan tools, visual inspection, and a short road test when needed. You leave with a plain language report, not a vague guess.",
     price: "from ₦15,000",
     priceNote: "Computer scan, checks and a clear report",
-    image: "/contact.jpg",
+    image: "https://images.pexels.com/photos/12555015/pexels-photo-12555015.jpeg?auto=compress&cs=tinysrgb&w=1200",
     imagePosition: "60% center",
   },
   {
@@ -37,7 +36,7 @@ export const services: ServiceItem[] = [
       "Fresh oil, the right filter, and a quick look at other fluids. We stick to intervals that match how you drive, not a one size sales pitch.",
     price: "from ₦40,000",
     priceNote: "Oil, filter and labour for most cars",
-    image: "/service-brakes.jpg",
+    image: "https://images.pexels.com/photos/36044141/pexels-photo-36044141.jpeg?auto=compress&cs=tinysrgb&w=1200",
     imagePosition: "center",
   },
   {
@@ -59,7 +58,7 @@ export const services: ServiceItem[] = [
       "Belts, hoses, thermostats, and coolant flushes get checked as a system. We find the leak or weak part before heat turns into a roadside stop.",
     price: "from ₦20,000",
     priceNote: "Cooling system check and pressure test",
-    image: "/service-oil.jpg",
+    image: "https://images.pexels.com/photos/7540622/pexels-photo-7540622.jpeg?auto=compress&cs=tinysrgb&w=1200",
     imagePosition: "center",
   },
   {
@@ -70,7 +69,7 @@ export const services: ServiceItem[] = [
       "Weak starts and odd electrical faults get traced with load tests and wiring checks so we fix the root cause, not just swap the battery again.",
     price: "from ₦15,000",
     priceNote: "Fault tracing for battery and wiring issues",
-    image: "/service-electrical.jpg",
+    image: "https://images.pexels.com/photos/28153670/pexels-photo-28153670.jpeg?auto=compress&cs=tinysrgb&w=1200",
     imagePosition: "35% center",
   },
   {

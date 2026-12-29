@@ -13,8 +13,8 @@ import { steps } from "@/lib/process";
 const icons = [Calendar03Icon, Search01Icon, Wrench01Icon, HandshakeIcon];
 const stepImages = [
   "/service-ac.jpg",
-  "/process-inspect.jpg",
-  "/process-repair.jpg",
+  "https://images.pexels.com/photos/12555014/pexels-photo-12555014.jpeg?auto=compress&cs=tinysrgb&w=1200",
+  "https://images.pexels.com/photos/4439585/pexels-photo-4439585.jpeg?auto=compress&cs=tinysrgb&w=1200",
   "/workshop-bay.jpg",
 ];
 
