@@ -8,6 +8,7 @@ import {
   SHOP_PHONE_DISPLAY,
   SHOP_PHONE_TEL,
 } from "@/lib/site";
+import CurrentYear from "./CurrentYear";
 
 // Footer links, contact and copyright sit on the plain charcoal
 // background. Only the last strip at the very bottom, under the
@@ -69,7 +70,7 @@ export default function Footer() {
 
         <div className="mt-12 flex flex-col gap-2 border-t border-paper/20 pt-6 text-xs text-paper/65 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            Copyright {new Date().getFullYear()} {SHOP_NAME}. All rights
+            Copyright <CurrentYear /> {SHOP_NAME}. All rights
             reserved.
           </p>
           <p>
